@@ -5955,7 +5955,9 @@ function renderWeeklyImages(){
     var itemCode = r[3];
     if(itemCode){
       if(!articleMatchesFilters(itemCode)) continue;
-    } else if(hasArticleFilter){
+      var artCount = artSelCodes().length;
+      if(artCount > 0 && !isArtSel(itemCode)) continue;
+    } else if(hasArticleFilter || artSelCodes().length > 0){
       continue;
     }
     var issue = issues[r[4]];
