@@ -243,6 +243,8 @@
   .img-tile-meta{padding:8px 10px;font-size:11px;color:#94a3b8;line-height:1.5;}
   .img-tile-meta .it-city{color:#e8ecef;font-weight:600;}
   .img-tile-meta .it-tag{display:inline-block;background:#243447;color:#fca5a5;border-radius:4px;padding:1px 6px;font-size:10px;margin-top:2px;}
+  .img-tile-meta .it-art{color:#93c5fd;font-weight:600;}
+  .img-tile-meta .it-chat{display:block;color:#94a3b8;font-size:10px;margin-top:3px;word-break:break-word;white-space:normal;line-height:1.35;}
   </style>
 </head>
 <body>
@@ -5987,10 +5989,17 @@ function renderWeeklyImages(){
     var issue = issues[r[4]];
     var url = weeklyImgUrl(r[6]);
     var safeCity = String(city).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    var artName = r[3] ? nameForCodeAny(r[3]) : '';
+    var safeArt = artName.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    var chat = r[5] ? String(r[5]).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') : '';
+    var chatShort = chat.length > 80 ? chat.slice(0, 80) + '…' : chat;
     return '<div class="img-tile" onclick="openWeeklyLightbox(' + idx + ')">' +
       '<img src="' + url + '" loading="lazy" onerror="this.style.display=\'none\';" />' +
       '<div class="img-tile-meta"><span class="it-city">' + safeCity + '</span><br>' + date +
-      '<br><span class="it-tag">' + issue + '</span></div></div>';
+      (artName ? '<br><span class="it-art">' + safeArt + '</span>' : '') +
+      '<br><span class="it-tag">' + issue + '</span>' +
+      (chatShort ? '<br><span class="it-chat" title="' + chat + '">' + chatShort + '</span>' : '') +
+      '</div></div>';
   }).join('');
 
   window._wimgShown = shown;
@@ -6006,7 +6015,7 @@ function openWeeklyLightbox(idx){
   var chat = r[5] ? String(r[5]).replace(/&/g,'&amp;').replace(/</g,'&lt;') : '';
   document.getElementById('wlb-meta').innerHTML =
     '<strong>' + city + '</strong> · ' + date + ' · <span class="it-tag">' + issue + '</span>' +
-    (r[3] ? ' · Item: ' + r[3] : '') + (r[2] ? ' · Store: ' + r[2] : '') +
+    (r[3] ? ' · Item: ' + r[3] + (nameForCodeAny(r[3]) !== String(r[3]) ? ' — ' + nameForCodeAny(r[3]) : '') : '') + (r[2] ? ' · Store: ' + r[2] : '') +
     (chat ? '<br><br>' + chat : '');
   document.getElementById('wimg-lightbox').style.display = 'flex';
 }
