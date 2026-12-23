@@ -255,11 +255,11 @@
     <div class="subtitle">F&V Quality. Toggle Week / Tier / City. PAN auto-calculates: <strong>Σ IGCC ÷ Σ Orders</strong>. Auto-saves to browser.</div>
     <div class="badges">
       <span class="badge">9 Tier-1 + 122 Tier-2 cities</span>
-      <span class="badge live">Weeks 1 → 50 · all cities loaded</span>
+      <span class="badge live">Weeks 1 → 51 · all cities loaded</span>
       <span class="badge">Date filter: pick range → Apply · or click a Month</span>
       <span class="badge warn">IGCC% = #igcc / FnV orders (matches sheet)</span>
       <span class="badge live" id="save-status">● Auto-saved</span>
-      <span class="badge" id="last-updated-badge" style="background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);">🕐 Last updated: W50 · 2026-12-17</span>
+      <span class="badge" id="last-updated-badge" style="background:rgba(251,191,36,0.12);color:#fbbf24;border:1px solid rgba(251,191,36,0.3);">🕐 Last updated: W51 · 2026-12-23</span>
     </div>
   </div>
   <div class="toolbar">
@@ -279,7 +279,7 @@
     <div class="selector week">
       <div class="lbl">Week</div>
       <div class="ms-wrap" id="ms-week">
-      <button class="ms-trigger" id="ms-week-btn" onclick="msOpen('week',event)"><span class="ms-lbl" id="ms-week-lbl">Wk 50</span><span class="ms-arrow">&#9660;</span></button>
+      <button class="ms-trigger" id="ms-week-btn" onclick="msOpen('week',event)"><span class="ms-lbl" id="ms-week-lbl">Wk 51</span><span class="ms-arrow">&#9660;</span></button>
       <div class="ms-panel" id="ms-week-panel" style="display:none;">
         <div class="ms-ctrl-row"><button onclick="msAll('week')">Select All</button><button onclick="msClear('week')">✕ Latest</button></div>
         <div class="ms-list" id="ms-week-list"><!-- built by updateSelectsForYear --></div>
@@ -847,10 +847,11 @@
 <script src="data/weeks/W48.js"></script>
 <script src="data/weeks/W49.js"></script>
 <script src="data/weeks/W50.js"></script>
+<script src="data/weeks/W51.js"></script>
 <script>
 'use strict';
-const STORAGE_KEY = 'igcc_dashboard_v100'; // v84: rebuilt ALL_SKUS_W26/W27+ORDERS_W26/W27 (were empty, causing nil article-trend cells)
-const DATA_VERSION = 'v100-2026W50'; // bump when embedded city/week data changes
+const STORAGE_KEY = 'igcc_dashboard_v101'; // v84: rebuilt ALL_SKUS_W26/W27+ORDERS_W26/W27 (were empty, causing nil article-trend cells)
+const DATA_VERSION = 'v101-2026W51'; // bump when embedded city/week data changes
 
 // ========== DEFAULT DATA ==========
 // v7 (2026-05-28): IGCC% = ORDERS_IGCC / ORDERS_TOTAL = #igcc / FnV orders.
@@ -1214,7 +1215,7 @@ let currentTopNWow = 15; // Article Comparison (WoW) panel — independent
 let currentTopNScenario = 15; // Reduction Scenarios panel — independent
 let currentTopNWkArt = 15; // Week-wise Article Trend panel — independent
 let currentTopNStores = 10; // 10/15/20/25/30 or 'ALL'
-let currentWeek = 'W50';
+let currentWeek = 'W51';
 let currentYear  = '2026';
 
 // ═══════════════════════════════════════════════════════════
@@ -1744,7 +1745,7 @@ let dateRange = null; // null = week mode; {from:'YYYY-MM-DD', to:'YYYY-MM-DD', 
 // These OVERRIDE the city-sum auto-compute for the PAN India view when tier filter = ALL.
 // Per-city KPI tab values don't perfectly sum to the published Overall % (rounding / different stores)
 // so this row is the authoritative source for PAN-level reporting.
-const OVERALL_PCTS = {W1:0.92, W2:0.99, W3:1.18, W4:1.13, W5:1.08, W6:1.08, W7:1.11, W8:1.15, W9:1.24, W10:1.19, W11:1.3, W12:1.25, W13:1.36, W14:1.42, W15:1.4, W16:1.48, W17:1.61, W18:1.59, W19:1.41, W20:1.64, W21:1.76, W22:1.71, W23:1.59, W24:1.65, W25:1.66, W26:1.66, W27:1.46, W28:1.66, W29:1.59, W30:1.45, W31:1.36, W32:1.23, W33:1.24, W34:1.26, W35:1.27, W36:1.17, W37:1.34, W38:1.31, W39:1.35, W40:1.36, W41:1.41, W42:1.39, W43:1.43, W44:1.27, W45:1.27, W46:1.16, W47:1.07, W48:1.04, W49:1.01, W50:1.02,
+const OVERALL_PCTS = {W1:0.92, W2:0.99, W3:1.18, W4:1.13, W5:1.08, W6:1.08, W7:1.11, W8:1.15, W9:1.24, W10:1.19, W11:1.3, W12:1.25, W13:1.36, W14:1.42, W15:1.4, W16:1.48, W17:1.61, W18:1.59, W19:1.41, W20:1.64, W21:1.76, W22:1.71, W23:1.59, W24:1.65, W25:1.66, W26:1.66, W27:1.46, W28:1.66, W29:1.59, W30:1.45, W31:1.36, W32:1.23, W33:1.24, W34:1.26, W35:1.27, W36:1.17, W37:1.34, W38:1.31, W39:1.35, W40:1.36, W41:1.41, W42:1.39, W43:1.43, W44:1.27, W45:1.27, W46:1.16, W47:1.07, W48:1.04, W49:1.01, W50:1.02, W51:0.99,
 };
 
 
@@ -1801,6 +1802,7 @@ const WEEK_RANGES = {
   W48: { start:'2026-11-23', end:'2026-11-29' },
   W49: { start:'2026-11-30', end:'2026-12-06' },
   W50: { start:'2026-12-07', end:'2026-12-13' },
+  W51: { start:'2026-12-14', end:'2026-12-20' },
 };
 function weeksIntersectingRange(fromStr, toStr) {
   const out = [];
@@ -2217,6 +2219,7 @@ function getAllSkusForWeek(wk) {
     case 'W48': allSkusVar = ALL_SKUS_W48; break;
     case 'W49': allSkusVar = ALL_SKUS_W49; break;
     case 'W50': allSkusVar = ALL_SKUS_W50; break;
+    case 'W51': allSkusVar = ALL_SKUS_W51; break;
   }
   switch (wk) {
     case 'W1': ordersVar = ORDERS_W1; break;
@@ -2269,6 +2272,7 @@ function getAllSkusForWeek(wk) {
     case 'W48': ordersVar = ORDERS_W48; break;
     case 'W49': ordersVar = ORDERS_W49; break;
     case 'W50': ordersVar = ORDERS_W50; break;
+    case 'W51': ordersVar = ORDERS_W51; break;
   }
   if (!allSkusVar && !ordersVar) { _allSkusForWeekCache[wk] = {}; return {}; }
   var allCities = {};
@@ -2356,6 +2360,7 @@ function getRcaForWeek(wk) {
     case 'W48': rcaVar = ALL_RCA_W48; break;
     case 'W49': rcaVar = ALL_RCA_W49; break;
     case 'W50': rcaVar = ALL_RCA_W50; break;
+    case 'W51': rcaVar = ALL_RCA_W51; break;
   }
   return rcaVar || {};
 }
@@ -4082,7 +4087,7 @@ var YEAR_WEEK_BOUNDS = {
   '2023': {min:18, max:52},
   '2024': {min:1,  max:52},
   '2025': {min:1,  max:52},
-  '2026': {min:1,  max:50}
+  '2026': {min:1,  max:51}
 };
 var YEAR_MONTH_BOUNDS = {
   '2023': {min:5,  max:12},

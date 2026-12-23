@@ -164,5 +164,9 @@
  "ORDERS_W49": "data/weeks/W49.js",
  "ALL_SKUS_W50": "data/weeks/W50.js",
  "ALL_RCA_W50": "data/weeks/W50.js",
- "ORDERS_W50": "data/weeks/W50.js"
+ "ORDERS_W50": "data/weeks/W50.js",
+ "PREV_SKUS_W50": "data/weeks/W50.js",
+ "ALL_SKUS_W51": "data/weeks/W51.js",
+ "ORDERS_W51": "data/weeks/W51.js",
+ "ALL_RCA_W51": "data/weeks/W51.js"
 }
